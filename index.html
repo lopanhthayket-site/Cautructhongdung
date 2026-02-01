@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cấu trúc thông dụng- Lớp Anh thầy Kết</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #fff8f0;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+ header {
+  background-color: #ffd6ba;
+  padding: 15px 20px;
+  font-weight: bold;
+  color: #7a4e3e;
+  display: flex;
+  flex-wrap: wrap;       
+  align-items: center;
+  justify-content: space-between;  /* Left luôn bên trái, center căn giữa */
+  gap: 15px;
+}
+
+/* Left: icon + home text */
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;          /* không bị co lại */
+}
+
+.header-left a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 24px;
+  color: #7a4e3e;
+  text-decoration: none;
+}
+
+.header-left a i {
+  font-size: 28px;
+}
+
+/* Center title */
+header {
+  position: relative;
+}
+
+.header-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: 32px;
+  margin: 0;
+  white-space: nowrap;
+}
+/* ===== TOP SELECT ===== */
+.top-select {
+  display: flex;
+  justify-content: flex-start;
+  margin: 20px 40px;
+}
+
+select {
+  padding: 8px 14px;
+  font-size: 18px;
+  border-radius: 8px;
+  border: 2px solid #a0e7e5;
+  background-color: #e3fdfd;
+}
+
+
+
+/* MEDIA QUERY cho điện thoại */
+@media (max-width: 480px) {
+
+    .header-center {
+    flex-basis: 100%;
+    order: 2;
+    text-align: center;
+    position: static;
+    transform: none;
+    margin-top: 8px;
+  }
+
+  .header-left {
+    order: 1;
+  }
+}
+
+  header {
+    padding: 10px 15px;
+  }
+  .header-left a {
+    font-size: 18px;
+  }
+  .header-left a i {
+    font-size: 20px;
+  }
+  .header-center {
+    font-size: 22px;
+  }
+}
+
+
+  .top-select {
+    display: flex;
+    justify-content: flex-start;
+    margin: 20px 40px;
+  }
+
+  select {
+    padding: 8px 14px;
+    font-size: 18px;
+    border-radius: 8px;
+    border: 2px solid #a0e7e5;
+    background-color: #e3fdfd;
+  }
+
+  /* Word list */
+  .word-list {
+    width: 85%;
+    margin: 20px auto;
+    background-color: #E0FBE2;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: left;
+    font-size: 22px;
+  }
+
+.word-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 10px;
+  border-bottom: 1px dashed #ffb3ba;
+  transition: background-color .15s ease-in-out;
+}
+.word-row:last-child { border-bottom: none; }
+
+/* Hover đổi màu */
+.word-row:hover {
+  background-color: #fffacd; /* xanh nhạt dễ thấy */
+  cursor: pointer;
+}
+
+  /* Ôn tập */
+  .review-box {
+    margin: 40px auto;
+    width: 70%;
+    background-color: #ffe5ec;
+    padding: 25px;
+    font-weight: bold;
+    color: #607274;
+    font-size: 26px;
+    border-radius: 12px;
+    position: relative;
+  }
+  .review-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+  gap: 15px;
+}
+.review-buttons button {
+  background-color: #a0e7e5;
+  border: none;
+  padding: 12px 20px;
+  font-size: 20px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.review-buttons button:hover {
+  background-color: #ffb3ba;
+}
+
+
+  /* Bài tập */
+  .exercise {
+    width: 80%;
+    margin: 0 auto 30px auto;
+    font-size: 22px;
+    text-align: left;
+  }
+
+  .exercise input {
+    width: 220px;
+    font-size: 20px;
+    padding: 5px;
+    margin-left: 10px;
+    border-radius: 6px;
+  }
+
+  .exercise button {
+    margin-left: 10px;
+    padding: 6px 12px;
+    font-size: 18px;
+    background-color: #a0e7e5;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+  }
+
+  .exercise button:hover {
+    background-color: #ffb3ba;
+  }
+
+  .result {
+    font-weight: bold;
+    color: #C5705D;
+    font-size: 20px;
+    margin-left: 10px;
+  }
+
+  footer {
+    font-size: 22px;
+    margin-top: 40px;
+    padding: 20px;
+    color: #7a4e3e;
+    background-color: #fff0e1;
+  }
+
+  .confetti {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    background: red;
+    opacity: .9;
+    animation: pop .9s ease-out forwards;
+  }
+
+.exercise label {
+  cursor: pointer;
+  font-size: 20px;
+}
+.exercise input[type="radio"] {
+  transform: scale(1.3);
+  margin-right: 6px;
+}
+
+.mcq-question {
+  margin: 12px 0;
+  padding: 10px;
+  background: #fff;
+  border-radius: 10px;
+}
+
+.mcq-q {
+  margin-bottom: 4px;
+}
+
+.mcq-options {
+  margin: 4px 0 6px 0;
+}
+
+.mcq-options label {
+  display: block;
+  margin: 2px 0;
+  font-size: 20px;
+}
+
+.mcq-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+
+  @keyframes pop {
+    0% { transform: translate(0,0) scale(1); opacity:1;}
+    50% {transform: translate(calc(var(--x)*.5),calc(var(--y)*.4)) scale(1.1);opacity:1;}
+    100% {transform: translate(var(--x),var(--y)) scale(.5);opacity:0;}
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <a href="https://lopanhthayket-site.github.io/lopanhthayket_thcs-botuvung/">
+      <i class="fa-solid fa-house"></i> Lớp Anh thầy Kết
+    </a>
+  </div>
+  <div class="header-center">
+    Cấu trúc thông dụng
+  </div>
+</header>
+
+<!-- Bộ chọn -->
+<div class="top-select">
+  <select id="wordList">
+    <option value="1">Cấu trúc thông dụng - 1</option>
+    <option value="2">Cấu trúc thông dụng - 2</option>
+    <option value="3">Cấu trúc thông dụng - 3</option>
+    <option value="4">Cấu trúc thông dụng - 4</option>
+
+  </select>
+</div>
+
+
+
+<script>
+// Bắt sự kiện Enter cho tất cả các ô input trong bài tập
+document.addEventListener("DOMContentLoaded", function() {
+  const exerciseInputs = document.querySelectorAll(".exercise input");
+
+  exerciseInputs.forEach(input => {
+    input.addEventListener("keydown", function(e) {
+      if (e.key === "Enter") {      // Kiểm tra nếu nhấn Enter
+        e.preventDefault();          // Ngăn việc xuống dòng mặc định
+        const checkBtn = this.nextElementSibling; // giả định nút Check ngay sau input
+        if (checkBtn && checkBtn.tagName === "BUTTON") {
+          checkBtn.click();         // kích hoạt nút Check
+        }
+      }
+    });
+  });
+});
+</script>
+
+
+
+<!-- Danh sách từ vựng -->
+<div class="word-list" id="wordContainer"></div>
+
+<!-- Ôn tập -->
+<div class="review-box">
+<div id="progressCounter"
+     style="position:absolute; top:12px; right:18px;
+            font-size:18px; color:#7a4e3e;">
+  Đã biết 0 / 0
+</div>
+
+
+  <div id="vietWord">Chọn Bộ từ vựng để bắt đầu</div>
+    
+  <!-- Hiển thị đáp án -->
+<div id="answer" style="font-size:22px;color:#7a4e3e; margin-top:15px; text-align:center; min-height:40px;"></div>
+   
+  <!-- Nút bấm -->
+  <div class="review-buttons" style="margin-top:20px;">
+    <button onclick="know()">Đã biết</button>
+    <button onclick="dontKnow()">Chưa biết</button>
+    <button onclick="nextWord()">Tiếp theo</button>
+  </div>
+
+</div>
+
+<!-- Bài tập -->
+<div class="exercise" id="exercise"></div>
+
+<footer>Chúc mừng bạn đã hoàn thành bài học!</footer>
+<script>
+const selectEl = document.getElementById("wordList");
+
+function sortOptionsByNumber() {
+  const opts = Array.from(selectEl.options);
+
+  opts.sort((a, b) => {
+    return Number(a.value) - Number(b.value);
+  });
+
+  selectEl.innerHTML = "";
+  opts.forEach(o => selectEl.appendChild(o));
+}
+
+// sort ngay khi load
+sortOptionsByNumber();
+
+// sort lại khi mở dropdown
+selectEl.addEventListener("mousedown", sortOptionsByNumber);
+selectEl.addEventListener("touchstart", sortOptionsByNumber);
+</script>
+
+<script>
+/********** DATA **********/
+const data = {
+  1: [
+  { en: "A (wide) range of sth", vn: "một loạt thứ gì đó", tick: false },
+  { en: "Accomplish one's goal of sth", vn: "hoàn thành mục tiêu của ai về điều gì", tick: false },
+  { en: "Agree to do sth", vn: "đồng ý làm việc gì", tick: false },
+  { en: "Ahead of sth", vn: "đi trước, phía trước cái gì", tick: false },
+  { en: "Apply for; Apply to", vn: "nộp đơn xin; nộp đơn đến", tick: false },
+  { en: "Argue with sb", vn: "tranh luận với ai", tick: false },
+  { en: "Ask for sth", vn: "yêu cầu/xin cái gì đó", tick: false },
+  { en: "Ask sb for permission to do sth", vn: "xin phép ai đó để làm việc gì", tick: false },
+  { en: "At least", vn: "ít nhất", tick: false },
+  { en: "At one's fingertips", vn: "trong tầm tay của ai", tick: false },
+  { en: "Avoid doing sth", vn: "tránh làm điều gì", tick: false },
+  { en: "Be able to do sth", vn: "có thể làm việc gì", tick: false },
+  { en: "Be amazed at/by sth", vn: "kinh ngạc, ngạc nhiên", tick: false },
+  { en: "Be busy doing sth", vn: "bận làm việc gì đó", tick: false },
+  { en: "Be confident about sth", vn: "tự tin về điều gì", tick: false },
+  { en: "Be covered with sth", vn: "được bao phủ bởi thứ gì", tick: false },
+  { en: "Be crazy about sth", vn: "đam mê cái gì", tick: false },
+  { en: "Be determined to do sth", vn: "quyết tâm làm việc gì", tick: false },
+  { en: "Be different from sb/sth", vn: "khác với ai/cái gì", tick: false },
+  { en: "Be essential for sth", vn: "cần thiết, thiết yếu cho cái gì", tick: false },
+  { en: "Be filled with sth", vn: "chứa đầy thứ gì", tick: false },
+  { en: "Be good at sth/doing sth", vn: "giỏi việc gì/làm việc gì", tick: false },
+  { en: "Be harmful to sb/sth", vn: "có hại cho ai/cái gì", tick: false },
+  { en: "Be home to sb/sth", vn: "là nhà của ai/là nơi cư trú của loài gì", tick: false },
+  { en: "Be in charge of", vn: "phụ trách, chịu trách nhiệm về", tick: false },
+  { en: "Be in good/bad mood", vn: "có tâm trạng tốt/tệ", tick: false },
+  { en: "Be interested in = be keen on = be fond of", vn: "quan tâm/hứng thú cái gì", tick: false },
+  { en: "Be knowledgeable about sth", vn: "có kiến thức về cái gì", tick: false },
+  { en: "Be packed with sb/sth", vn: "đầy, chật cứng với ai/cái gì", tick: false },
+  { en: "Be pleased to do sth", vn: "vui lòng làm việc gì", tick: false },
+  { en: "Be responsible for sth/doing sth", vn: "chịu trách nhiệm về việc gì/làm việc gì", tick: false },
+  { en: "Be rich in sth", vn: "giàu có về thứ gì", tick: false },
+  { en: "Be similar to sth", vn: "tương tự như cái gì", tick: false },
+  { en: "Be thankful to sb (for sth/doing sth)", vn: "biết ơn ai (vì điều gì/làm việc gì)", tick: false },
+  { en: "Be used for doing sth = be used to do sth", vn: "được sử dụng để làm gì", tick: false },
+  { en: "Be well-known/famous for sth", vn: "nổi tiếng về cái gì", tick: false },
+  { en: "Be willing to do sth", vn: "sẵn sàng làm việc gì", tick: false },
+  { en: "Block out", vn: "ngăn chặn (ánh sáng, âm thanh,...)", tick: false },
+  { en: "Break down", vn: "hỏng hóc", tick: false },
+  { en: "Breathe in / Breathe out", vn: "hít vào / thở ra", tick: false },
+  { en: "Bring about", vn: "mang lại, gây ra", tick: false },
+  { en: "By chance", vn: "tình cờ", tick: false },
+  { en: "By the way", vn: "nhân tiện", tick: false },
+  { en: "Can't help doing sth", vn: "không thể không làm việc gì", tick: false },
+   { en: "Cause sth to sb", vn: "gây ra điều gì cho ai", tick: false },
+  { en: "Cheat on sth", vn: "lừa dối/gian lận điều gì", tick: false },
+  { en: "Choose to do sth", vn: "chọn làm việc gì đó", tick: false },
+  { en: "Collaborate with sb", vn: "hợp tác với ai", tick: false },
+  { en: "Come back", vn: "quay trở lại", tick: false },
+  { en: "Come up with", vn: "nghĩ ra, nảy ra ý tưởng", tick: false },
+  ],
+ 2: [
+  { en: "Come/go down with sth", vn: "bị mắc (bệnh)", tick: false },
+  { en: "Communicate with sb", vn: "giao tiếp với ai", tick: false },
+  { en: "Concentrate on sth", vn: "tập trung vào cái gì", tick: false },
+  { en: "Consist of", vn: "bao gồm", tick: false },
+  { en: "Contribute to sth", vn: "đóng góp cho cái gì", tick: false },
+  { en: "Copy sth (from sth) into/onto sth", vn: "sao chép cái gì từ cái gì đó sang cái gì", tick: false },
+  { en: "Cut down / Cut down on", vn: "đốn hạ / giảm bớt, cắt giảm", tick: false },
+  { en: "Deal with", vn: "xử lý, đối phó với", tick: false },
+  { en: "Decide to do sth", vn: "quyết định làm việc gì", tick: false },
+  { en: "Deliver sth to sb", vn: "giao cái gì đó cho ai", tick: false },
+  { en: "Depend on/rely on sb/sth", vn: "phụ thuộc vào ai/cái gì", tick: false },
+  { en: "Do physical exercise", vn: "tập thể dục", tick: false },
+  { en: "Dream of sth/doing sth", vn: "mơ về việc gì đó/làm việc gì", tick: false },
+  { en: "Earn a living", vn: "kiếm sống", tick: false },
+  { en: "Encourage sb to do sth", vn: "khuyến khích ai làm việc gì", tick: false },
+  { en: "Expect sb to do sth", vn: "mong đợi ai làm điều gì", tick: false },
+  { en: "Fancy/enjoy/like/love doing sth", vn: "thích làm việc gì", tick: false },
+  { en: "Feel free to do sth", vn: "cảm thấy thoải mái làm việc gì", tick: false },
+  { en: "Find out", vn: "tìm ra", tick: false },
+  { en: "Finish doing sth", vn: "hoàn thành việc gì", tick: false },
+  { en: "Gain/put on weight <> Lose weight", vn: "tăng cân <> giảm cân", tick: false },
+  { en: "Get/have access to sth", vn: "được quyền truy cập, tiếp cận với cái gì", tick: false },
+  { en: "Get around", vn: "đi xung quanh", tick: false },
+  { en: "Get itchy eyes", vn: "bị ngứa mắt", tick: false },
+  { en: "Get on/along with sb = have a good relationship with sb", vn: "có mối quan hệ tốt với ai", tick: false },
+  { en: "Get stuck in traffic", vn: "bị kẹt xe", tick: false },
+  { en: "Give a performance", vn: "trình diễn", tick: false },
+  { en: "Give priority to sth", vn: "dành ưu tiên cho cái gì", tick: false },
+  { en: "Give sb freedom to do sth", vn: "cho ai đó tự do làm việc gì", tick: false },
+  { en: "Give up", vn: "bỏ cuộc, từ bỏ", tick: false },
+  { en: "Give/offer advice on sth", vn: "đưa ra lời khuyên về điều gì", tick: false },
+  { en: "Go blank", vn: "trống trơn", tick: false },
+  { en: "Go out", vn: "mất điện, đi ra ngoài, đi chơi", tick: false },
+  { en: "Go over", vn: "ôn tập", tick: false },
+  { en: "Go snorkeling", vn: "đi lặn với ống thở", tick: false },
+  { en: "Go/study abroad", vn: "đi nước ngoài/đi du học", tick: false },
+  { en: "Got it?", vn: "bạn hiểu rồi chứ?", tick: false },
+  { en: "Hand down", vn: "truyền lại, để lại, đưa ra", tick: false },
+  { en: "Hand down", vn: "truyền lại", tick: false },
+  { en: "Hang out with sb", vn: "đi chơi/la cà với ai đó", tick: false },
+  { en: "Have a discussion about/on sth", vn: "thảo luận về cái gì", tick: false },
+  { en: "Have one's dream of sth/doing sth", vn: "có ước mơ về việc gì/làm việc gì", tick: false },
+  { en: "Have rights to do sth", vn: "có quyền làm việc gì", tick: false },
+  { en: "Help out", vn: "giúp đỡ, hỗ trợ", tick: false },
+  { en: "Help sb (to) do sth", vn: "giúp ai làm việc gì", tick: false },
+  { en: "Hesitate to do sth", vn: "do dự khi làm việc gì", tick: false },
+  { en: "Hunt for sth", vn: "săn tìm cái gì", tick: false },
+  { en: "Hurry up", vn: "nhanh lên, mau lên", tick: false },
+  { en: "I got what you mean", vn: "tôi hiểu ý bạn rồi", tick: false },
+  { en: "In advance", vn: "trước", tick: false },
+  ],
+
+3: [
+  { en: "In exchange for sth", vn: "để đổi lấy thứ gì", tick: false },
+  { en: "In order to = so as to = to V", vn: "để làm gì", tick: false },
+  { en: "Instead of + N/Ving", vn: "thay vì điều gì/làm điều gì", tick: false },
+  { en: "Instead of doing sth", vn: "thay vì làm điều gì", tick: false },
+  { en: "Intend to do sth", vn: "có ý định làm điều gì", tick: false },
+  { en: "Interact with", vn: "tương tác với", tick: false },
+  { en: "Keep/Strike a balance between sth and sth", vn: "cân bằng giữa cái gì và cái gì", tick: false },
+  { en: "Keep away from sth", vn: "tránh xa cái gì", tick: false },
+  { en: "Keep silent = Be quiet", vn: "giữ im lặng", tick: false },
+  { en: "Lead to sth", vn: "dẫn đến cái gì", tick: false },
+  { en: "Learn sth by rote / by heart", vn: "học vẹt / học thuộc lòng điều gì", tick: false },
+  { en: "Learn to do sth", vn: "học cách làm việc gì", tick: false },
+  { en: "Lend a hand to do sth", vn: "giúp một tay để làm gì", tick: false },
+  { en: "Let sb do sth = allow/permit sb to do sth", vn: "cho phép ai làm việc gì", tick: false },
+  { en: "Look around", vn: "nhìn, xem xung quanh", tick: false },
+  { en: "Look for", vn: "tìm kiếm", tick: false },
+  { en: "Look forward to doing sth", vn: "mong muốn được làm điều gì", tick: false },
+  { en: "Look out", vn: "coi chừng", tick: false },
+  { en: "Look up", vn: "tra cứu", tick: false },
+  { en: "Make a choice", vn: "đưa ra lựa chọn", tick: false },
+  { en: "Make a connection", vn: "tạo ra sự kết nối", tick: false },
+  { en: "Make a decision about/on sth", vn: "đưa ra quyết định về điều gì", tick: false },
+  { en: "Make a list of sth", vn: "tạo một danh sách những thứ gì đó", tick: false },
+  { en: "Make up", vn: "trang điểm, bịa đặt, làm hòa...", tick: false },
+  { en: "Make/earn money", vn: "kiếm tiền", tick: false },
+  { en: "Manage time", vn: "quản lý thời gian", tick: false },
+  { en: "Mark a giant leap for sb/sth", vn: "có một bước nhảy vọt lớn đối với ai/cái gì", tick: false },
+  { en: "Mean to do sth / Mean doing sth", vn: "có ý định làm gì/ nghĩa là", tick: false },
+  { en: "Mind doing sth", vn: "ngại làm việc gì", tick: false },
+  { en: "Move in", vn: "chuyển vào", tick: false },
+  { en: "Need doing sth/ need to be V3", vn: "cần được làm gì (nghĩa bị động)", tick: false },
+  { en: "Obey the law", vn: "tuân thủ pháp luật", tick: false },
+  { en: "On one's own", vn: "tự mình, một mình", tick: false },
+  { en: "On purpose", vn: "cố ý, có mục đích", tick: false },
+  { en: "On the outskirt of", vn: "ở vùng ngoại ô của", tick: false },
+  { en: "Pass down", vn: "truyền lại (cho thế hệ sau)", tick: false },
+  { en: "Pay attention to sb/sth", vn: "chú ý đến ai/cái gì", tick: false },
+  { en: "Pay out", vn: "chi trả, thanh toán", tick: false },
+  { en: "Persuade sb to do sth", vn: "thuyết phục ai làm gì", tick: false },
+  { en: "Pick up", vn: "nhặt lên, đón ai, học lỏm", tick: false },
+  { en: "Plan to do sth", vn: "lên kế hoạch làm gì", tick: false },
+  { en: "Play an important part/role in sth", vn: "đóng vai trò quan trọng trong cái gì", tick: false },
+  { en: "Prefer to do sth/doing sth", vn: "thích làm gì hơn", tick: false },
+  { en: "Promise to do sth", vn: "hứa làm gì", tick: false },
+  { en: "Protect oneself from sb/sth", vn: "bảo vệ bản thân khỏi ai/cái gì", tick: false },
+  { en: "Provide sb with sth / Provide sth to/for sb", vn: "cung cấp cho ai cái gì / cung cấp cái gì cho ai", tick: false },
+  { en: "Pursue one's own interest", vn: "theo đuổi sở thích riêng", tick: false },
+  { en: "Put in / Put out", vn: "đưa vào / dập tắt (lửa), đưa ra", tick: false },
+  { en: "Put up", vn: "dựng lên, cho ở nhờ", tick: false },
+  { en: "Raise one's awareness of/about sth", vn: "nâng cao nhận thức về cái gì", tick: false },
+  ],
+
+
+4: [
+  { en: "Rather than", vn: "hơn là, thay vì", tick: false },
+  { en: "Refer to sth", vn: "tham khảo, ám chỉ cái gì", tick: false },
+  { en: "Remind sb of sb/sth", vn: "nhắc ai nhớ đến ai/cái gì", tick: false },
+  { en: "Require sb to do sth", vn: "yêu cầu ai làm gì", tick: false },
+  { en: "Run away from sb", vn: "chạy trốn khỏi ai", tick: false },
+  { en: "Run out of sth", vn: "hết, cạn kiệt cái gì", tick: false },
+  { en: "Save sb from sth/doing sth", vn: "cứu ai khỏi cái gì/việc gì", tick: false },
+  { en: "Share sth with sb", vn: "chia sẻ cái gì với ai", tick: false },
+  { en: "Shoot videos", vn: "quay phim", tick: false },
+  { en: "Shout at sb", vn: "hét vào mặt ai", tick: false },
+  { en: "Show one's gratitude to sth", vn: "bày tỏ lòng biết ơn đối với cái gì", tick: false },
+  { en: "Spend time doing sth", vn: "dành thời gian làm gì", tick: false },
+  { en: "Stay up", vn: "thức khuya", tick: false },
+  { en: "Stop to do sth / Stop doing sth", vn: "dừng lại để làm gì / thôi không làm gì nữa", tick: false },
+  { en: "Be stressed out", vn: "bị căng thẳng", tick: false },
+  { en: "Suggest/advise/recommend + Ving", vn: "gợi ý/khuyên/đề xuất làm gì", tick: false },
+  { en: "Take action", vn: "hành động", tick: false },
+  { en: "Take an excursion", vn: "đi tham quan, dã ngoại", tick: false },
+  { en: "Take away", vn: "mang đi", tick: false },
+  { en: "Take breaks", vn: "nghỉ giải lao", tick: false },
+  { en: "Take care of = look after", vn: "chăm sóc", tick: false },
+  { en: "Take great pride in sth", vn: "rất tự hào về cái gì", tick: false },
+  { en: "Take measures to do sth", vn: "thực hiện các biện pháp để làm gì", tick: false },
+  { en: "Take notes", vn: "ghi chú", tick: false },
+  { en: "Take notes = write down", vn: "ghi chép lại", tick: false },
+  { en: "Take part in sth = participate in", vn: "tham gia vào", tick: false },
+  { en: "Take photos/ pictures of sb/sth", vn: "chụp ảnh ai/cái gì", tick: false },
+  { en: "Take sth by mistake", vn: "lấy nhầm cái gì", tick: false },
+  { en: "Thanks to = Owing to", vn: "nhờ có", tick: false },
+  { en: "That long?", vn: "lâu thế sao?", tick: false },
+  { en: "The state of mind", vn: "trạng thái tâm trí", tick: false },
+  { en: "Threat to", vn: "mối đe dọa đối với", tick: false },
+  { en: "Tour a campus", vn: "đi thăm khuôn viên trường", tick: false },
+  { en: "Translate sth from A into B", vn: "dịch cái gì từ ngôn ngữ A sang B", tick: false },
+  { en: "Try to do sth / Try doing sth", vn: "cố gắng làm gì / thử làm gì", tick: false },
+  { en: "Turn sth into sth", vn: "biến cái gì thành cái gì", tick: false },
+  { en: "Want/Hope/Wish/Desite to do sth", vn: "muốn/hy vọng/ước/khao khát làm gì", tick: false },
+  { en: "Work out", vn: "tập thể dục, tìm ra cách giải quyết", tick: false },
+  { en: "Accuse sb of doing sth", vn: "buộc tội ai vì đã làm gì", tick: false },
+  { en: "Be bored with sth/doing sth", vn: "chán nản với cái gì/việc gì", tick: false },
+  { en: "Borrow sth from sb", vn: "mượn cái gì từ ai", tick: false },
+  { en: "Congratulations on doing sth", vn: "chúc mừng vì đã làm được việc gì", tick: false },
+  { en: "Deny doing sth", vn: "phủ nhận đã làm việc gì", tick: false },
+  { en: "Full of sth", vn: "đầy thứ gì đó", tick: false },
+  { en: "In spite of / Despite + N/Ving", vn: "mặc dù, bất chấp", tick: false },
+  { en: "Look down on sb <> Look up to sb", vn: "coi thường ai <> kính trọng ai", tick: false },
+  { en: "Make progress", vn: "có tiến bộ", tick: false },
+  { en: "Object to doing sth", vn: "phản đối làm việc gì", tick: false },
+  { en: "Succeed in doing sth", vn: "thành công trong việc làm gì", tick: false },
+  { en: "Waste time/money doing sth", vn: "lãng phí thời gian/tiền bạc làm gì", tick: false }
+  ],
+
+};
+
+const exercises = {
+  1: [
+  {
+    q: "The supermarket offers a wide ________ of fresh vegetables and fruits.",
+    options: ["range", "list", "group", "set"],
+    correct: "A",
+    explain: "Cụm từ 'A (wide) range of sth' có nghĩa là một loạt/nhiều loại thứ gì đó."
+  },
+  {
+    q: "She finally ________ her goal of becoming a professional doctor.",
+    options: ["did", "accomplished", "made", "took"],
+    correct: "B",
+    explain: "Accomplish one's goal có nghĩa là hoàn thành/đạt được mục tiêu của mình."
+  },
+  {
+    q: "My parents agreed ________ me to the cinema this weekend.",
+    options: ["taking", "take", "to take", "taken"],
+    correct: "C",
+    explain: "Cấu trúc 'Agree to do sth': đồng ý làm việc gì."
+  },
+  {
+    q: "You should arrive at the airport ________ of schedule to avoid missing the flight.",
+    options: ["ahead", "front", "before", "early"],
+    correct: "A",
+    explain: "Ahead of sth: đi trước/sớm hơn cái gì (ahead of schedule: trước lịch trình)."
+  },
+  {
+    q: "If you want that job, you should apply ________ the company immediately.",
+    options: ["for", "to", "at", "with"],
+    correct: "B",
+    explain: "Apply to + nơi nhận đơn (công ty/trường học). 'Apply for' dùng cho vị trí công việc."
+  },
+  {
+    q: "I don't want to argue ________ my best friend about such a small thing.",
+    options: ["to", "for", "with", "against"],
+    correct: "C",
+    explain: "Argue with sb: tranh luận/cãi vã với ai."
+  },
+  {
+    q: "You must ask your teacher ________ permission to leave the classroom.",
+    options: ["for", "to", "with", "about"],
+    correct: "A",
+    explain: "Ask sb for permission to do sth: xin phép ai đó để làm việc gì."
+  },
+  {
+    q: "You should sleep ________ seven hours a night to stay healthy.",
+    options: ["at most", "at least", "at first", "at last"],
+    correct: "B",
+    explain: "At least: ít nhất."
+  },
+  {
+    q: "We should avoid ________ fast food because it's not good for our health.",
+    options: ["to eat", "eat", "eating", "ate"],
+    correct: "C",
+    explain: "Cấu trúc 'Avoid + doing sth': tránh làm điều gì."
+  },
+  {
+    q: "The mountain was covered ________ white snow.",
+    options: ["by", "with", "in", "of"],
+    correct: "B",
+    explain: "Be covered with sth: được bao phủ bởi thứ gì."
+  },
+  {
+    q: "My brother is crazy ________ K-pop music.",
+    options: ["about", "on", "with", "for"],
+    correct: "A",
+    explain: "Be crazy about sth: đam mê/cuồng cái gì."
+  },
+  {
+    q: "Fresh water is essential ________ life on Earth.",
+    options: ["with", "for", "to", "in"],
+    correct: "B",
+    explain: "Be essential for sth: thiết yếu/cần thiết cho cái gì."
+  },
+  {
+    q: "The stadium was packed ________ fans cheering for the home team.",
+    options: ["of", "by", "with", "about"],
+    correct: "C",
+    explain: "Be packed with sb/sth: chật cứng/đầy người hoặc vật."
+  },
+  {
+    q: "Vietnam is well-known ________ its delicious street food and beautiful beaches.",
+    options: ["as", "for", "with", "by"],
+    correct: "B",
+    explain: "Be well-known/famous for sth: nổi tiếng về cái gì."
+  },
+  {
+    q: "The car broke ________ on the way to the airport yesterday.",
+    options: ["up", "out", "off", "down"],
+    correct: "D",
+    explain: "Break down: hỏng hóc (thường dùng cho máy móc, xe cộ)."
+  },
+  {
+    q: "The new policy has brought ________ many positive changes.",
+    options: ["about", "up", "back", "on"],
+    correct: "A",
+    explain: "Bring about: mang lại/gây ra (sự thay đổi)."
+  },
+  {
+    q: "I met an old friend on the street ________ chance.",
+    options: ["by", "in", "on", "with"],
+    correct: "A",
+    explain: "By chance: tình cờ."
+  },
+  {
+    q: "I ________ help laughing when I saw his funny face.",
+    options: ["can", "couldn't", "mustn't", "shouldn't"],
+    correct: "B",
+    explain: "Can't help doing sth: không thể không/không thể nhịn được làm gì."
+  },
+  {
+    q: "He was caught ________ on the final exam.",
+    options: ["cheating", "cheat", "to cheat", "cheated"],
+    correct: "A",
+    explain: "Cheat on sth: gian lận trong việc gì (ở đây dùng V-ing sau động từ chỉ sự phát hiện)."
+  },
+  {
+    q: "She needs to come ________ with a better solution for this problem.",
+    options: ["up", "down", "back", "across"],
+    correct: "A",
+    explain: "Come up with (an idea/solution): nghĩ ra/nảy ra (ý tưởng/giải pháp)."
+  }
+],
+
+  2: [
+  {
+    q: "After walking in the rain, he came ________ with a bad cold.",
+    options: ["up", "down", "across", "back"],
+    correct: "B",
+    explain: "Come/go down with sth: bị mắc, đổ bệnh (thường là bệnh nhẹ như cảm cúm)."
+  },
+  {
+    q: "It's hard to ________ on my homework when there is so much noise.",
+    options: ["focus", "concentrate", "rely", "depend"],
+    correct: "B",
+    explain: "Concentrate on sth: tập trung vào việc gì đó."
+  },
+  {
+    q: "We should cut ________ on the amount of plastic we use every day.",
+    options: ["up", "off", "down", "into"],
+    correct: "C",
+    explain: "Cut down on sth: cắt giảm bớt số lượng/tần suất sử dụng thứ gì đó."
+  },
+  {
+    q: "A healthy diet should ________ of plenty of fruits and vegetables.",
+    options: ["consist", "include", "contain", "combine"],
+    correct: "A",
+    explain: "Consist of: bao gồm (liệt kê các thành phần cấu tạo nên)."
+  },
+  {
+    q: "Many volunteers ________ to the success of the charity event.",
+    options: ["shared", "contributed", "caused", "distributed"],
+    correct: "B",
+    explain: "Contribute to sth: đóng góp, góp phần vào việc gì."
+  },
+  {
+    q: "Whether we go for a picnic or not depends ________ the weather.",
+    options: ["in", "at", "on", "with"],
+    correct: "C",
+    explain: "Depend on/Rely on sb/sth: phụ thuộc vào ai/cái gì."
+  },
+  {
+    q: "The teacher encouraged her students ________ more English books.",
+    options: ["read", "reading", "to read", "to reading"],
+    correct: "C",
+    explain: "Encourage sb to do sth: khuyến khích ai làm việc gì."
+  },
+  {
+    q: "He is trying to ________ weight by exercising and eating less sugar.",
+    options: ["gain", "put on", "lose", "miss"],
+    correct: "C",
+    explain: "Lose weight: giảm cân (ngược lại với Gain/Put on weight: tăng cân)."
+  },
+  {
+    q: "Do you get ________ with your new classmates?",
+    options: ["on", "along", "up", "A & B are correct"],
+    correct: "D",
+    explain: "Get on/along with sb: có mối quan hệ tốt/hòa hợp với ai."
+  },
+  {
+    q: "I was late for the meeting because I got ________ in traffic for an hour.",
+    options: ["stuck", "blocked", "stopped", "held"],
+    correct: "A",
+    explain: "Get stuck in traffic: bị kẹt xe."
+  },
+  {
+    q: "The government should give ________ to improving the education system.",
+    options: ["priority", "advantage", "right", "choice"],
+    correct: "A",
+    explain: "Give priority to sth: dành sự ưu tiên cho việc gì."
+  },
+  {
+    q: "Don't ________ hope! You can pass the exam if you try your best.",
+    options: ["give in", "give up", "give away", "give off"],
+    correct: "B",
+    explain: "Give up: từ bỏ, bỏ cuộc."
+  },
+  {
+    q: "When the teacher asked him a question, his mind went ________.",
+    options: ["empty", "blank", "clear", "away"],
+    correct: "B",
+    explain: "Go blank: trống rỗng, không nhớ ra được gì (thường do hồi hộp)."
+  },
+  {
+    q: "You should go ________ your notes carefully before the final test.",
+    options: ["over", "through", "out", "on"],
+    correct: "A",
+    explain: "Go over: ôn tập, kiểm tra lại kỹ lưỡng."
+  },
+  {
+    q: "These traditional recipes have been ________ down from generation to generation.",
+    options: ["put", "given", "passed", "taken"],
+    correct: "C",
+    explain: "Pass down/Hand down: truyền lại cho đời sau."
+  },
+  {
+    q: "Please feel ________ to ask me any questions if you don't understand.",
+    options: ["easy", "free", "comfortable", "safe"],
+    correct: "B",
+    explain: "Feel free to do sth: đừng ngần ngại/cứ tự nhiên làm việc gì."
+  },
+  {
+    q: "If you want to stay in a good hotel, you should book ________ advance.",
+    options: ["in", "on", "at", "by"],
+    correct: "A",
+    explain: "In advance: trước (về thời gian)."
+  },
+  {
+    q: "I can't ________ out why the computer isn't working.",
+    options: ["find", "look", "take", "bring"],
+    correct: "A",
+    explain: "Find out: tìm ra, phát hiện ra sự thật/nguyên nhân."
+  },
+  {
+    q: "He ________ a living by selling handmade souvenirs to tourists.",
+    options: ["makes", "earns", "gets", "A & B are correct"],
+    correct: "D",
+    explain: "Make/Earn a living: kiếm sống."
+  },
+  {
+    q: "I don't fancy ________ out tonight; I'd rather stay home and watch TV.",
+    options: ["to go", "go", "going", "went"],
+    correct: "C",
+    explain: "Fancy/Enjoy/Like/Love + V-ing: thích làm việc gì đó."
+  }
+
+],
+
+
+  3: [
+  {
+    q: "She gave him her apple ________ exchange for his orange.",
+    options: ["on", "in", "at", "by"],
+    correct: "B",
+    explain: "In exchange for sth: để đổi lấy thứ gì đó."
+  },
+  {
+    q: "He is studying hard ________ pass the entrance exam to high school.",
+    options: ["in order to", "so as not to", "instead of", "because of"],
+    correct: "A",
+    explain: "In order to + V-inf: để làm gì (chỉ mục đích)."
+  },
+  {
+    q: "We should go by bike ________ driving a car to protect the environment.",
+    options: ["except for", "instead of", "in spite of", "rather than"],
+    correct: "B",
+    explain: "Instead of + N/V-ing: thay vì điều gì/làm gì."
+  },
+  {
+    q: "It is important to keep a ________ between work and play.",
+    options: ["balance", "connection", "choice", "decision"],
+    correct: "A",
+    explain: "Keep/Strike a balance between A and B: giữ sự cân bằng giữa A và B."
+  },
+  {
+    q: "Eating too much sugar can ________ to health problems like obesity.",
+    options: ["lead", "cause", "make", "result"],
+    correct: "A",
+    explain: "Lead to sth: dẫn đến điều gì."
+  },
+  {
+    q: "My teacher told me to learn the poem ________ heart.",
+    options: ["by", "with", "in", "on"],
+    correct: "A",
+    explain: "Learn sth by heart: học thuộc lòng cái gì."
+  },
+  {
+    q: "Could you ________ me a hand with these heavy suitcases?",
+    options: ["give", "lend", "take", "show"],
+    correct: "B",
+    explain: "Lend sb a hand = Help sb: giúp ai một tay."
+  },
+  {
+    q: "My parents never let me ________ out late at night.",
+    options: ["go", "to go", "going", "gone"],
+    correct: "A",
+    explain: "Let sb do sth: cho phép ai làm gì (sau let dùng động từ nguyên mẫu không 'to')."
+  },
+  {
+    q: "I am looking ________ to seeing you at the party next Sunday.",
+    options: ["after", "for", "forward", "up"],
+    correct: "C",
+    explain: "Look forward to + V-ing: mong đợi, mong chờ làm việc gì."
+  },
+  {
+    q: "If you don't know the meaning of this word, you can look it ________ in the dictionary.",
+    options: ["on", "up", "after", "for"],
+    correct: "B",
+    explain: "Look up: tra cứu (từ điển, thông tin)."
+  },
+  {
+    q: "They need to ________ a decision about where to go on holiday soon.",
+    options: ["do", "take", "make", "get"],
+    correct: "C",
+    explain: "Make a decision: đưa ra quyết định."
+  },
+  {
+    q: "The grass ________ cutting because it has grown very long.",
+    options: ["needs", "is needing", "need", "to need"],
+    correct: "A",
+    explain: "Need + V-ing: cần được làm gì (nghĩa bị động, dùng cho vật)."
+  },
+  {
+    q: "Everyone must ________ the law to maintain social order.",
+    options: ["follow", "obey", "keep", "all are correct"],
+    correct: "D",
+    explain: "Obey the law/follow the law: tuân thủ pháp luật."
+  },
+  {
+    q: "He broke my favorite vase ________ purpose!",
+    options: ["in", "on", "by", "with"],
+    correct: "B",
+    explain: "On purpose: cố ý, cố tình."
+  },
+  {
+    q: "Please pay ________ to what the teacher is saying.",
+    options: ["attention", "notice", "care", "mind"],
+    correct: "A",
+    explain: "Pay attention to sb/sth: chú ý đến ai/cái gì."
+  },
+  {
+    q: "Can you ________ me up at the station at 8 p.m.?",
+    options: ["take", "get", "pick", "bring"],
+    correct: "C",
+    explain: "Pick sb up: đón ai đó."
+  },
+  {
+    q: "Education plays an important ________ in the development of a country.",
+    options: ["part", "role", "position", "A & B are correct"],
+    correct: "D",
+    explain: "Play an important part/role in sth: đóng vai trò quan trọng trong cái gì."
+  },
+  {
+    q: "I prefer ________ books to watching television.",
+    options: ["read", "reading", "to read", "reads"],
+    correct: "B",
+    explain: "Prefer V-ing to V-ing: thích làm việc này hơn việc kia."
+  },
+  {
+    q: "We need to protect ourselves ________ the harmful effects of the sun.",
+    options: ["with", "from", "against", "B & C are correct"],
+    correct: "D",
+    explain: "Protect sb from/against sth: bảo vệ ai khỏi cái gì."
+  },
+  {
+    q: "The charity organization ________ the poor with food and clothes.",
+    options: ["provides", "gives", "offers", "sends"],
+    correct: "A",
+    explain: "Provide sb with sth: cung cấp cho ai cái gì."
+  }
+
+],
+
+  4: [
+  {
+    q: "The old man ________ me of my grandfather who passed away last year.",
+    options: ["remembers", "reminds", "recalls", "retains"],
+    correct: "B",
+    explain: "Remind sb of sb/sth: nhắc ai nhớ đến ai/cái gì (gợi nhớ)."
+  },
+  {
+    q: "We have run ________ of milk. Could you go to the store and buy some?",
+    options: ["out", "away", "off", "down"],
+    correct: "A",
+    explain: "Run out of sth: hết sạch, cạn kiệt thứ gì đó."
+  },
+  {
+    q: "The seatbelt is designed to save passengers ________ injury in case of an accident.",
+    options: ["with", "off", "from", "against"],
+    correct: "C",
+    explain: "Save sb from sth/doing sth: cứu/bảo vệ ai khỏi cái gì."
+  },
+  {
+    q: "I spent three hours ________ my room yesterday.",
+    options: ["clean", "to clean", "cleaning", "cleaned"],
+    correct: "C",
+    explain: "Spend time doing sth: dành thời gian làm việc gì."
+  },
+  {
+    q: "On the way home, he stopped ________ some flowers for his wife.",
+    options: ["buying", "to buy", "buy", "bought"],
+    correct: "B",
+    explain: "Stop to do sth: dừng lại để làm việc gì (mục đích mới). Ngược lại, Stop doing sth là thôi không làm việc đang làm nữa."
+  },
+  {
+    q: "My doctor advised ________ more water every day.",
+    options: ["drink", "to drink", "drinking", "drank"],
+    correct: "C",
+    explain: "Suggest/Advise/Recommend + V-ing: khuyên/gợi ý làm gì."
+  },
+  {
+    q: "We need to take ________ to reduce water pollution in this area.",
+    options: ["action", "measures", "steps", "all are correct"],
+    correct: "D",
+    explain: "Take action / Take measures / Take steps đều có nghĩa là thực hiện biện pháp/hành động."
+  },
+  {
+    q: "She takes great ________ in her daughter's academic achievements.",
+    options: ["proud", "pride", "proudly", "prized"],
+    correct: "B",
+    explain: "Take pride in sth = Be proud of sth: tự hào về điều gì."
+  },
+  {
+    q: "Many students in our class take part ________ charity activities.",
+    options: ["in", "on", "at", "to"],
+    correct: "A",
+    explain: "Take part in = Participate in: tham gia vào."
+  },
+  {
+    q: "________ to your help, I was able to finish the project on time.",
+    options: ["Because", "Thanks", "Despite", "Since"],
+    correct: "B",
+    explain: "Thanks to sb/sth: nhờ có ai/cái gì (thường chỉ kết quả tích cực)."
+  },
+  {
+    q: "Climate change is a serious ________ to the survival of many species.",
+    options: ["danger", "threat", "harm", "risk"],
+    correct: "B",
+    explain: "Threat to sth: mối đe dọa đối với cái gì."
+  },
+  {
+    q: "He is trying to ________ this document from English into Vietnamese.",
+    options: ["transfer", "transmit", "translate", "transform"],
+    correct: "C",
+    explain: "Translate sth from A into B: dịch cái gì từ ngôn ngữ A sang B."
+  },
+  {
+    q: "I ________ to call her many times, but her phone was busy.",
+    options: ["tried", "tried doing", "tried to", "tried to doing"],
+    correct: "A",
+    explain: "Try to do sth: cố gắng làm gì. (Try doing sth: thử làm gì)."
+  },
+  {
+    q: "The caterpillar eventually turned ________ a beautiful butterfly.",
+    options: ["into", "to", "on", "out"],
+    correct: "A",
+    explain: "Turn sth into sth: biến cái gì thành cái gì."
+  },
+  {
+    q: "You should ________ at the gym regularly to stay fit.",
+    options: ["work out", "work off", "work up", "work on"],
+    correct: "A",
+    explain: "Work out: tập thể dục."
+  },
+  {
+    q: "I'm sorry, I think I took your umbrella ________ mistake.",
+    options: ["by", "in", "on", "with"],
+    correct: "A",
+    explain: "By mistake: do nhầm lẫn/vô ý."
+  },
+  {
+    q: "Our teacher reminded us to take ________ during the lecture.",
+    options: ["notices", "notes", "attention", "breaks"],
+    correct: "B",
+    explain: "Take notes: ghi chép/ghi chú."
+  },
+  {
+    q: "Don't ________ up too late, it's not good for your health.",
+    options: ["keep", "get", "stay", "go"],
+    correct: "C",
+    explain: "Stay up (late): thức khuya."
+  },
+  {
+    q: "The little boy ran ________ from the barking dog.",
+    options: ["away", "into", "out", "over"],
+    correct: "A",
+    explain: "Run away from: chạy trốn khỏi."
+  },
+  {
+    q: "She's been ________ out lately due to her heavy workload.",
+    options: ["stress", "stressed", "stressing", "stresses"],
+    correct: "B",
+    explain: "Be stressed out: bị căng thẳng/áp lực."
+  },
+  {
+    q: "The police ________ the man of stealing the luxury car.",
+    options: ["accused", "denied", "blamed", "objected"],
+    correct: "A",
+    explain: "Accuse sb of doing sth: buộc tội ai làm gì. (Blame thường đi với giới từ 'for')."
+  },
+  {
+    q: "I'm ________ with doing the same things every day. I need a change.",
+    options: ["bored", "boredom", "boring", "bore"],
+    correct: "A",
+    explain: "Be bored with sth/doing sth: chán nản với việc gì."
+  },
+  {
+    q: "Can I ________ your pen for a moment? I forgot mine at home.",
+    options: ["lend", "borrow", "give", "keep"],
+    correct: "B",
+    explain: "Borrow sth from sb: mượn cái gì từ ai (Lend là cho mượn)."
+  },
+  {
+    q: "________ on passing the exam with flying colors!",
+    options: ["Congratulate", "Congratulations", "Celebration", "Good luck"],
+    correct: "B",
+    explain: "Congratulations on doing sth: chúc mừng vì đã làm được việc gì."
+  },
+  {
+    q: "The boy ________ breaking the window, but everyone saw him do it.",
+    options: ["refused", "denied", "avoided", "minded"],
+    correct: "B",
+    explain: "Deny doing sth: phủ nhận đã làm việc gì."
+  },
+  {
+    q: "The room was full ________ natural light thanks to the large windows.",
+    options: ["with", "of", "in", "by"],
+    correct: "B",
+    explain: "Full of sth: đầy thứ gì đó."
+  },
+  {
+    q: "________ the heavy rain, the football match still took place.",
+    options: ["Although", "Because of", "Despite", "In spite"],
+    correct: "C",
+    explain: "Despite / In spite of + N/V-ing: mặc dù. ('In spite' thiếu 'of' nên chọn Despite)."
+  },
+  {
+    q: "We should ________ up to our teachers because they work very hard.",
+    options: ["look", "take", "give", "put"],
+    correct: "A",
+    explain: "Look up to sb: kính trọng ai đó."
+  },
+  {
+    q: "She has made great ________ in her English studies this semester.",
+    options: ["progress", "decisions", "choices", "performances"],
+    correct: "A",
+    explain: "Make progress: có tiến bộ."
+  },
+  {
+    q: "Many local people ________ to building a new factory in the area.",
+    options: ["refused", "objected", "denied", "disagreed"],
+    correct: "B",
+    explain: "Object to doing sth: phản đối việc làm gì (sau 'to' là V-ing)."
+  },
+  {
+    q: "After many years of hard work, he finally ________ in opening his own bakery.",
+    options: ["succeeded", "managed", "achieved", "accomplished"],
+    correct: "A",
+    explain: "Succeed in doing sth: thành công trong việc làm gì."
+  },
+  {
+    q: "Don't ________ your time playing too many video games.",
+    options: ["spend", "waste", "take", "lose"],
+    correct: "B",
+    explain: "Waste time doing sth: lãng phí thời gian làm việc gì."
+  }
+],
+
+
+};
+
+
+let currList = 1, listCopy=[], index=0;
+
+let totalWords = 0;
+let knownCount = 0;
+
+/********** LOAD LIST **********/
+function loadList(){
+  currList = document.getElementById("wordList").value;
+  listCopy = [...data[currList]];
+  totalWords = listCopy.length;
+  knownCount = 0;
+
+  updateCounter();
+  renderWords();
+  index=-1;
+  nextWord();
+  loadExercises();
+}
+
+function updateCounter(){
+  document.getElementById("progressCounter").innerText =
+    `Đã biết ${knownCount} / ${totalWords}`;
+}
+
+
+document.getElementById("wordList").onchange = loadList;
+loadList();
+
+/********** RENDER & SORT **********/
+function renderWords(){
+  const box=document.getElementById("wordContainer");
+  box.innerHTML="";
+
+  let sorted=[...data[currList]].sort((a,b)=>b.tick - a.tick);
+
+  sorted.forEach(item=>{
+    let realIndex = data[currList].indexOf(item);
+    box.innerHTML+=`
+      <div class="word-row">
+        <span>${item.en}: ${item.vn}</span>
+        <input type="checkbox" ${item.tick?"checked":""} onclick="toggleTick(${realIndex})">
+      </div>`;
+  });
+}
+
+/********** TICK UPDATE **********/
+function toggleTick(realIndex){
+  data[currList][realIndex].tick = !data[currList][realIndex].tick;
+  renderWords();
+}
+
+/********** REVIEW **********/
+function nextWord(){
+  document.getElementById("answer").innerHTML="";
+  if(listCopy.length===0){
+    document.getElementById("vietWord").innerHTML="🎉 Bạn đã học xong hết!";
+    return;
+  }
+  index=Math.floor(Math.random()*listCopy.length);
+  document.getElementById("vietWord").innerHTML=listCopy[index].vn;
+}
+
+function know(){
+  firework();
+
+  // tìm index thật của từ đang học trong data gốc
+  let realIndex = data[currList].indexOf(listCopy[index]);
+  if(realIndex !== -1){
+    data[currList][realIndex].tick = true; // auto tick
+  }
+
+  knownCount++;
+  listCopy.splice(index,1);
+  updateCounter();
+  renderWords(); // cập nhật lại danh sách trên
+  nextWord();
+}
+
+function dontKnow(){
+  document.getElementById("answer").innerHTML=listCopy[index].en;
+}
+
+/********** EXERCISES **********/
+function loadExercises(){
+  const box = document.getElementById("exercise");
+  box.innerHTML = "";
+
+  exercises[currList].forEach((item, i) => {
+    const letters = ["A", "B", "C", "D"];
+
+    let optionsHTML = "";
+    item.options.forEach((opt, idx) => {
+      optionsHTML += `
+        <label style="display:block; margin:4px 0;">
+          <input type="radio" name="ex${i}" value="${letters[idx]}">
+          ${letters[idx]}. ${opt}
+        </label>
+      `;
+    });
+
+    box.innerHTML += `
+  <div style="margin:15px 0; padding:10px; background:#fff; border-radius:10px;">
+    <div>${i+1}. ${item.q}</div>
+    <div style="margin-left:20px;">${optionsHTML}</div>
+    <button onclick="checkEx(${i})">Check</button>
+    <span id="res${i}" class="result"></span>
+  </div>
+`;
+
+  });
+}
+
+function checkEx(i){
+  const radios = document.querySelectorAll(`input[name="ex${i}"]`);
+  let user = "";
+
+  radios.forEach(r => {
+    if(r.checked) user = r.value;
+  });
+
+  const ex = exercises[currList][i];
+  const correct = ex.correct;
+  const box = document.getElementById("res"+i);
+
+  if(user === ""){
+    box.innerHTML = "⚠ Chọn đáp án!";
+    box.style.color = "#ff9800";
+    return;
+  }
+
+  let answerText = `${correct}. ${ex.options["ABCD".indexOf(correct)]}`;
+
+  if(user === correct){
+    box.innerHTML = `
+      ✔ Correct<br>
+      <span style="color:#7a4e3e;">${answerText}</span><br>
+      <em style="font-size:18px;">👉 ${ex.explain}</em>
+    `;
+    box.style.color = "#28a745";
+    firework();
+  } else {
+    box.innerHTML = `
+      ✘ Sai rồi<br>
+      <span style="color:#D02752;">Đáp án đúng: ${answerText}</span><br>
+      <em style="font-size:18px;">👉 ${ex.explain}</em>
+    `;
+    box.style.color = "#D02752";
+  }
+}
+</script>
+</body>
+</html>
